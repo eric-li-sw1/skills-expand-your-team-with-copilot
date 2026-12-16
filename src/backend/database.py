@@ -28,11 +28,14 @@ def init_database():
     activities_collection.update_one(
         {"_id": "Manga Maniacs"},
         {
-            "$set": {"description": initial_activities["Manga Maniacs"]["description"]},
+            "$set": {
+                key: initial_activities["Manga Maniacs"][key]
+                for key in ("description", "schedule", "schedule_details", "max_participants")
+            },
             "$setOnInsert": {
                 key: value
                 for key, value in initial_activities["Manga Maniacs"].items()
-                if key != "description"
+                if key not in ("description", "schedule", "schedule_details", "max_participants")
             }
         },
         upsert=True
@@ -47,12 +50,12 @@ def init_database():
 initial_activities = {
     "Manga Maniacs": {
         "description": "Jump into a world of epic adventures, unforgettable characters, and unexpected twists! Discover Japanese manga, share your favorite series, and find your next obsession.",
-        "schedule": "Tuesdays at 7pm",
+        "schedule": "Tuesdays at 5pm",
         "schedule_details": {
             "days": ["Tuesday"],
-            "start_time": "19:00"
+            "start_time": "17:00"
         },
-        "max_participants": 15,
+        "max_participants": 25,
         "participants": []
     },
     "Chess Club": {
